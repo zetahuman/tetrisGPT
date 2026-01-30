@@ -1,0 +1,67 @@
+:root {
+    --bg: #020205;
+    --neon-blue: #00f2ff;
+    --neon-pink: #ff007f;
+}
+
+body, html {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    color: #ffffff;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex; justify-content: center; align-items: center;
+    height: 100vh; overflow: hidden;
+}
+
+#game-container { position: relative; width: 100vw; height: 100vh; display: flex; justify-content: center; align-items: center; }
+
+.screen { display: none; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 100%; }
+.screen.active { display: flex; }
+
+.blocky-title {
+    font-size: 5.5rem; line-height: 0.85; margin-bottom: 25px;
+    text-shadow: 0 0 20px var(--neon-blue), 0 0 40px var(--neon-blue);
+}
+
+.highlight { color: var(--neon-pink); text-shadow: 0 0 20px var(--neon-pink); }
+
+.controls-guide { margin-bottom: 40px; font-size: 0.9rem; color: #777; }
+.controls-guide span { color: var(--neon-blue); }
+
+.menu-buttons { display: flex; flex-direction: column; gap: 35px; } /* More space between buttons */
+
+button {
+    background: rgba(0,0,0,0.8);
+    border: 2px solid var(--neon-blue);
+    color: var(--neon-blue) !important;
+    padding: 18px 70px;
+    font-size: 1.3rem; font-weight: bold;
+    cursor: pointer; text-transform: uppercase;
+    box-shadow: 0 0 15px var(--neon-blue);
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background: var(--neon-blue); color: #000 !important;
+    box-shadow: 0 0 40px var(--neon-blue);
+    transform: scale(1.05);
+}
+
+.game-layout {
+    display: flex; gap: 20px;
+    background: #0a0a12; padding: 25px;
+    border: 1px solid var(--neon-blue);
+    box-shadow: 0 0 30px rgba(0, 242, 255, 0.15);
+}
+
+.stat-box { background: #000; padding: 15px; border-bottom: 3px solid var(--neon-pink); margin-bottom: 20px; text-align: center; }
+.label { color: var(--neon-pink); font-size: 0.8rem; margin-bottom: 5px; }
+.stat-value { font-size: 2.2rem; }
+
+.branding {
+    position: absolute; bottom: 20px; right: 25px;
+    font-size: 0.8rem; color: rgba(255, 255, 255, 0.3);
+}
+
+.overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.92); display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 100; }
+.hidden { display: none !important; }
