@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tetris GPT</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section id="screen-menu" class="screen active" aria-labelledby="title">
+      <div class="menu-content">
+        <h1 id="title" class="tetris-title">TETRIS GPT</h1>
+        <div class="menu-buttons">
+          <button class="btn primary" data-action="start" data-i18n="start">START</button>
+          <button class="btn ghost" data-action="settings" data-i18n="settings">SETTINGS</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="screen-settings" class="screen" aria-labelledby="settings-title">
+      <div class="settings-content">
+        <h2 id="settings-title" data-i18n="settings">SETTINGS</h2>
+        <div class="setting-row">
+          <label for="language-select" data-i18n="language">LANGUAGE</label>
+          <select id="language-select">
+            <option value="en">EN</option>
+            <option value="ru">RU</option>
+          </select>
+        </div>
+        <button class="btn ghost" data-action="back" data-i18n="back">BACK</button>
+      </div>
+    </section>
+
+    <section id="screen-game" class="screen" aria-label="Game screen">
+      <div class="game-layout" id="game-area">
+        <div class="board-wrapper">
+          <canvas id="board" width="300" height="600" aria-label="Tetris board"></canvas>
+        </div>
+        <aside class="sidebar">
+          <div class="hud">
+            <div class="hud-item">
+              <span class="hud-label" data-i18n="score">SCORE</span>
+              <span id="score-value" class="hud-value">0</span>
+            </div>
+            <div class="hud-item">
+              <span class="hud-label" data-i18n="level">LEVEL</span>
+              <span id="level-value" class="hud-value">1</span>
+            </div>
+            <div class="hud-item">
+              <span class="hud-label" data-i18n="lines">LINES</span>
+              <span id="lines-value" class="hud-value">0</span>
+            </div>
+          </div>
+          <div class="next-preview">
+            <span class="hud-label" data-i18n="next">NEXT</span>
+            <canvas id="next" width="120" height="120" aria-label="Next piece"></canvas>
+          </div>
+          <button class="btn ghost" data-action="menu" data-i18n="menu">MENU</button>
+        </aside>
+      </div>
+
+      <div id="pause-overlay" class="overlay hidden">
+        <div class="overlay-card" data-i18n="paused">PAUSED</div>
+      </div>
+
+      <div id="gameover-overlay" class="overlay hidden">
+        <div class="overlay-card">
+          <h2 data-i18n="gameOver">GAME OVER</h2>
+          <div class="menu-buttons">
+            <button class="btn primary" data-action="restart" data-i18n="restart">RESTART</button>
+            <button class="btn ghost" data-action="menu" data-i18n="menu">MENU</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
